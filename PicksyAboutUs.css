@@ -1,0 +1,130 @@
+/* Match Home Page Style */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fddfbd;
+    scroll-behavior: smooth;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Navigation */
+nav {
+    background: linear-gradient(to right, #f7ca96, #f4a06a);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    top: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.icons-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 20px;
+}
+
+.logout-icon {
+    font-size: 20px;
+    cursor: pointer;
+    color: white;
+}
+
+.logout-icon:hover {
+    opacity: 0.8;
+}
+
+/* MAIN CONTENT */
+main {
+    margin-top: 100px;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    margin-bottom: -10px;
+}
+
+.main-content {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ABOUT BOXES CONTAINER */
+.about-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* responsive */
+    margin-top: 25px;
+}
+
+/* INDIVIDUAL BOXES */
+.about-box {
+    width: 340px;
+    min-height: 340px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.about-box h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.about-box p {
+    color: #555;
+    line-height: 1.5;
+    text-align: justify;
+    font-size: 1.1rem;
+}
+
+  /* Remove underline from the link */
+a {
+  text-decoration: none; /* Removes the underline from the link */
+}
+
+/* Ensure logout modal text alignment */
+.logout-modal p {
+    text-align: center !important;
+}
+
+/* Ensure cart list text alignment */
+.cart-list {
+    text-align: center !important;
+}
+
+.cart-list p {
+    text-align: center !important;
+}

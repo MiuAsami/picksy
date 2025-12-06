@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Picksy - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-background">
+
+  <!-- Title text -->
+  <h1 class="login-title">ready for today’s picks?</h1>
+
+  <!-- Login panel -->
+  <div class="login-panel">
+    <form onsubmit="return loginUser(event)">
+      <input type="text" id="username" placeholder="username" required />
+      <input type="password" id="password" placeholder="password" required />
+      <button type="submit" class="login-btn">⇨ LOGIN</button>
+      <a href="PicksySignUp.html" class="help-link">sign up?</a>
+    </form>
+  </div>
+
+  <script>
+    async function hashPassword(password) {
+      const enc = new TextEncoder();
+      const data = enc.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function loginUser(event) {
+      event.preventDefault();
+      const input = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+
+      // Load users from localStorage
+      const raw = localStorage.getItem('picksy_users');
+      const users = raw ? JSON.parse(raw) : [];
+
+      // Hash provided password and compare
+      const passHash = await hashPassword(pass);
+
+      const matched = users.find(u => u.username === input && u.passwordHash === passHash);
+
+      if (matched) {
+        // Store current user
+        localStorage.setItem('picksy_current_user', JSON.stringify({ username: matched.username }));
+        window.location.href = "PicksyHome.html";
+      } else {
+        alert("Incorrect username or password! If you don't have an account, please sign up.");
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>

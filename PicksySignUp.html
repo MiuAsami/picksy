@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Picksy - Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-background">
+
+  <h1 class="login-title">create your picksy account</h1>
+
+  <div class="login-panel">
+    <form onsubmit="return signUpUser(event)">
+      <input type="text" id="username" placeholder="username" required />
+      <input type="password" id="password" placeholder="password" required />
+      <input type="password" id="confirm" placeholder="confirm password" required />
+      <button type="submit" class="login-btn">⇨ CREATE ACCOUNT</button>
+      <a href="PicksyLogin.html" class="help-link">back to login</a>
+    </form>
+  </div>
+
+  <script>
+    async function hashPassword(password) {
+      const enc = new TextEncoder();
+      const data = enc.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function signUpUser(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (password !== confirm) {
+        alert('Passwords do not match.');
+        return false;
+      }
+
+      // Load existing users
+      const raw = localStorage.getItem('picksy_users');
+      const users = raw ? JSON.parse(raw) : [];
+
+      // Check for existing username
+      if (users.some(u => u.username === username)) {
+        alert('Username already taken. Choose another.');
+        return false;
+      }
+
+      // Hash password before storing
+      const passwordHash = await hashPassword(password);
+
+      // Add new user
+      users.push({ username: username, passwordHash: passwordHash });
+      localStorage.setItem('picksy_users', JSON.stringify(users));
+
+      // Set current user and redirect to home
+      localStorage.setItem('picksy_current_user', JSON.stringify({ username: username }));
+      alert('Account created successfully! You will be redirected to the home page.');
+      window.location.href = 'PicksyHome.html';
+      return false;
+    }
+  </script>
+</body>
+</html>

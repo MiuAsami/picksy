@@ -1,0 +1,17 @@
+:root{--tooltip-bg:#333;--tooltip-color:#fff;--modal-bg:rgba(0,0,0,0.5);--btn-confirm:#e53e3e;--btn-cancel:#e6e6e6}
+/* Tooltip for logout */
+.logout-link{position:relative;display:inline-block;text-decoration:none}
+.logout-link::after{content:attr(data-tooltip);position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(-6px);background:var(--tooltip-bg);color:var(--tooltip-color);padding:6px 8px;border-radius:6px;white-space:nowrap;font-size:12px;opacity:0;pointer-events:none;transition:opacity .12s ease,transform .12s ease;z-index:50}
+.logout-link:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* Modal styles */
+.logout-modal-overlay{position:fixed;inset:0;background:var(--modal-bg);display:flex;align-items:center;justify-content:center;z-index:9999}
+.logout-modal{background:#fff;padding:18px;border-radius:10px;max-width:360px;width:90%;box-shadow:0 8px 24px rgba(0,0,0,0.2);text-align:center}
+.logout-modal p{margin:0 0 12px;font-size:16px;color:#111;text-align:center !important}
+.logout-modal-buttons{display:flex;gap:10px;justify-content:center}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btn-confirm{background:var(--btn-confirm);color:#fff}
+.btn-cancel{background:var(--btn-cancel);color:#111}
+
+/* small responsive tweak */
+@media (max-width:420px){.logout-link::after{display:none}}

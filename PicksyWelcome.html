@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picksy - Welcome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="welcome-background" id="welcomePage">
+
+    <!-- Welcome message -->
+    <div class="welcome-message">
+        <h1>Welcome to Picksy!</h1>
+        <p>Click anywhere to start</p>
+    </div>
+
+    <script>
+        // When user clicks anywhere on the welcome page → go to login page
+        document.getElementById('welcomePage').addEventListener('click', () => {
+            window.location.href = "PicksyLogin.html";
+        });
+    </script>
+
+</body>
+</html>

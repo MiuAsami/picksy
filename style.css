@@ -1,0 +1,106 @@
+/* General settings for full-screen background */
+body.welcome-background {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4a06a;  /* Peach background */
+  font-family: Arial, sans-serif;
+}
+
+/* Welcome message (text) styles */
+.welcome-message {
+  position: absolute;
+  top: 44%;  /* Adjust for where you want the message */
+  text-align: center;
+  color: #2a2a2a;  /* Dark text color */
+}
+
+.welcome-message h1 {
+  font-size: 36px;
+  margin: 0;
+}
+
+.welcome-message p {
+  font-size: 18px;
+}
+
+
+
+/* Full screen peach background */
+body.login-background {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background-color: #f4a06a; /* peach */
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  /* Centers everything vertically and horizontally */
+}
+
+/* Title text */
+.login-title {
+  font-size: 32px;  /* Larger font size */
+  color: #2a2a2a;   /* dark gray */
+  text-align: center;
+  position: relative;
+  top: -66px;  /* Move title up */
+}
+
+/* Login box container */
+.login-panel {
+  background-color: #f2914c;  /* darker peach */
+  width: 90%;  /* Increase width of the form */
+  max-width: 450px;  /* Make it larger */
+  padding: 40px;  /* Add more padding */
+  border-radius: 8px;  /* Rounded corners */
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* Add a subtle shadow */
+  position: relative;
+  top: -66px;  /* Move it up slightly */
+}
+
+/* Input fields */
+.login-panel input {
+  width: 100%;
+  padding: 20px;  /* Larger padding */
+  margin-bottom: 25px;  /* Increase space between inputs */
+  border: none;
+  border-radius: 8px;  /* More rounded corners */
+  background-color: #d6d6d6; /* light gray */
+  font-size: 18px;  /* Larger text in the inputs */
+  box-sizing: border-box;
+}
+
+/* Login button */
+.login-btn {
+  width: 100%;
+  padding: 18px;  /* Larger button */
+  background-color: #f38b34;  /* button orange */
+  border: none;
+  border-radius: 8px;  /* More rounded corners */
+  font-size: 20px;  /* Larger font */
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+/* Button hover effect */
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+/* Help link below button */
+.help-link {
+  display: block;
+  margin-top: 30px;  /* Increase space below the button */
+  text-align: center;
+  color: #2a2a2a;
+  font-size: 16px;  /* Slightly larger text */
+  text-decoration: none;
+  cursor: pointer;
+}

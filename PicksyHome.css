@@ -1,0 +1,124 @@
+/* Picksy Home style */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fddfbd; /* Set the background to your chosen hex color */
+    scroll-behavior: smooth; /* Enables smooth scrolling */
+    height: 100%; /* Ensure the body takes the full height of the viewport */
+    text-align: center; /* Center text horizontally */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+  }
+  
+  /* Navigation styling */
+  nav {
+    background: linear-gradient(to right, #f7ca96, #f4a06a); /* Light Orange to Orange gradient */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;  /* Centers the navigation items */
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    top: 0;
+  }
+  
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px; /* Space between items */
+  }
+  
+  nav ul li {
+    margin-right: 0; /* Remove the previous right margin */
+  }
+  
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  nav ul li a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Styling for the icons container */
+  .icons-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between the icons */
+    margin-left: 20px;  /* Adds some space between the navigation and icons */
+  }
+  
+  .search-icon, .logout-icon {
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  
+  /* Optional: Add a hover effect for the icons */
+  .search-icon:hover, .logout-icon:hover {
+    opacity: 0.8;
+  }
+  
+  /* Centering main content */
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Start from the top */
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto; /* Center the content horizontally */
+    margin-top: 100px; /* Add a margin-top to separate from the nav bar */
+  }
+  
+  h1 {
+    color: #333;
+    font-size: 3rem; /* Larger font size for the heading */
+    margin-bottom: 20px;
+    margin-top: 10px; /* Move the h1 upwards if negative, Move the h1 downwards if positive*/
+  }
+  
+  p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #555;
+    text-align: justify; /* Justifies the text */
+}
+  
+  /* Optional: Add a background color to improve readability */
+  .main-content {
+    background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
+    padding: 40px;
+    border-radius: 10px;
+  }
+
+  /* Ensure logout modal text alignment */
+  .logout-modal {
+    text-align: center !important;
+  }
+  
+  /* Ensure cart list text alignment */
+  .cart-list {
+    text-align: center !important;
+  }
+  
+  .cart-list p {
+    text-align: center !important;
+  }
+  
+  /* Remove underline from the link */
+a {
+  text-decoration: none; /* Removes the underline from the link */
+}
+
+/* Optional: If you want to style the icon itself, you can add a hover effect */
+.logout-icon:hover {
+  opacity: 0.8; /* Example hover effect */
+}

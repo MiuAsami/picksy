@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picksy - Product</title>
+    <link rel="stylesheet" href="PicksyProduct.css"> <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <!-- Navigation links with corresponding HTML files -->
+            <li><a href="PicksyHome.html">Home</a></li>  <!-- Link to Home page -->
+            <li><a href="PicksyAboutUs.html">About Us</a></li>  <!-- Link to About Us page -->
+            <li><a href="PicksyProduct.html">Product</a></li>  <!-- Link to Product page -->
+            <li><a href="PicksyServices.html">Services</a></li>  <!-- Link to Services page -->
+            <li><a href="PicksyBlog.html">Blog</a></li>  <!-- Link to Blog page -->
+        </ul>
+        
+        <!-- Icons container on the right -->
+        <div class="icons-container">
+            <!-- Log Out Icon wrapped in an anchor link to trigger logout confirmation -->
+            <a href="#" class="logout-link" data-tooltip="Log Out?"> <!-- Link to Login page -->
+                <div class="logout-icon">🚪</div>  <!-- Log Out Icon -->
+            </a>
+        </div>
+    </nav>
+        <main class="products-wrapper">
+                <h1 style="margin-top:0">Products</h1>
+                <div class="products-grid" id="productsGrid">
+                        <!-- Product cards inserted by JS -->
+                </div>
+        </main>
+
+        <!-- Purchase modal -->
+        <div class="purchase-overlay" id="purchaseOverlay">
+            <div class="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+                <div class="purchase-image"><img id="pmImage" src="" alt="Product image"></div>
+                <div class="purchase-body">
+                    <h3 id="purchaseTitle">Product</h3>
+                    <div class="price" id="pmPrice">$0.00</div>
+                    <div id="pmDescription" style="color:#444;font-size:14px;margin-bottom:6px">Short description</div>
+                    <div class="qty-row">
+                        <button id="qtyDec">−</button>
+                        <input id="qtyInput" type="number" min="1" value="1">
+                        <button id="qtyInc">+</button>
+                        <div style="margin-left:auto;font-weight:700">Total: <span id="pmTotal">$0.00</span></div>
+                    </div>
+                    <div class="purchase-actions">
+                        <button class="btn-add" id="addToCartBtn">Add to cart</button>
+                        <button class="btn-cancel" id="cancelBtn">Cancel</button>
+                    </div>
+                </div>
+
+                    <!-- Floating cart button -->
+                    <div class="cart-float" id="cartFloat" title="View cart">
+                            🛒
+                            <div class="cart-badge" id="cartBadge">0</div>
+                    </div>
+
+                    <!-- Fixed cart summary -->
+                    <div class="cart-summary" id="cartSummary" style="display:none">
+                        <div class="summary-row"><span>Items:</span><span id="summaryQty">0</span></div>
+                        <div class="summary-row"><span>Total:</span><span id="summaryTotal">$0.00</span></div>
+                    </div>
+
+                    <!-- Cart modal -->
+                    <div class="cart-overlay" id="cartOverlay">
+                        <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+                            <h2 id="cartTitle">Your Cart</h2>
+                            <div class="cart-list" id="cartList"></div>
+                            <div class="cart-total">
+                                <div>Total</div>
+                                <div id="cartTotalAmount">$0.00</div>
+                            </div>
+                            <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:10px">
+                                <button class="btn-cancel" id="cartCloseBtn">Close</button>
+                                <button class="btn-final" id="finalPurchaseBtn">Final Purchase</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Success confirmation modal -->
+                    <div class="success-overlay" id="successOverlay">
+                      <div class="success-modal">
+                        <div class="success-icon">✓</div>
+                        <h2>Purchase Successful!</h2>
+                        <p>Thank you for your purchase. Your order has been confirmed.</p>
+                        <button class="btn-ok" id="successOkBtn">OK</button>
+                      </div>
+                    </div>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                // Mock product data — replace image paths with your actual product images
+                const products = [
+                    { id: 'p1', name: 'Elegant Black Dress', price: 49.99, img: 'imageproducts/ElegantBlackDress.png', desc: 'Elegant and comfortable.' },
+                    { id: 'p2', name: 'Hot Spring Swimsuit', price: 29.99, img: 'imageproducts/HotSpringSwimsuitWithBoyshirt.png', desc: 'Stylish swimsuit set.' },
+                    { id: 'p3', name: 'Strap Lace Pajama', price: 19.99, img: 'imageproducts/ImageStrapLacePajamaSummerSkirt.png', desc: 'Soft lace pajama.' },
+                    { id: 'p4', name: 'Spicy A-Line Mini Skirt', price: 89.99, img: 'imageproducts/ImageSummerSpicysALineMiniSkirt.png', desc: 'Bold and flirty.' },
+                    { id: 'p5', name: 'Y2K Off-Shoulder Crop Top', price: 39.99, img: 'imageproducts/ImageY2KFrenchChicOffShoulderCropTopSummerShirt.png', desc: 'Trendy crop top.' }
+                ];
+
+                const grid = document.getElementById('productsGrid');
+                const overlay = document.getElementById('purchaseOverlay');
+                const pmImage = document.getElementById('pmImage');
+                const pmPrice = document.getElementById('pmPrice');
+                const pmTitle = document.getElementById('purchaseTitle');
+                const pmDesc = document.getElementById('pmDescription');
+                const qtyInput = document.getElementById('qtyInput');
+                const qtyInc = document.getElementById('qtyInc');
+                const qtyDec = document.getElementById('qtyDec');
+                const pmTotal = document.getElementById('pmTotal');
+                const addToCartBtn = document.getElementById('addToCartBtn');
+                const cancelBtn = document.getElementById('cancelBtn');
+
+                let activeProduct = null;
+
+                function formatPrice(v){return '$' + v.toFixed(2)}
+
+                function renderGrid(){
+                    products.forEach(p=>{
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        card.innerHTML = `<img src="${p.img}" alt="${p.name}"><div class="product-title">${p.name}</div><div class="product-price">${formatPrice(p.price)}</div>`;
+                        card.addEventListener('click', ()=>openModal(p));
+                        grid.appendChild(card);
+                    });
+                }
+
+                function openModal(product){
+                    activeProduct = product;
+                    pmImage.src = product.img;
+                    pmTitle.textContent = product.name;
+                    pmPrice.textContent = formatPrice(product.price);
+                    pmDesc.textContent = product.desc || '';
+                    qtyInput.value = 1;
+                    updateTotal();
+                    overlay.style.display = 'flex';
+                }
+
+                function closeModal(){
+                    overlay.style.display = 'none';
+                    activeProduct = null;
+                }
+
+                function updateTotal(){
+                    const qty = Math.max(1, Number(qtyInput.value) || 1);
+                    pmTotal.textContent = formatPrice((activeProduct?activeProduct.price:0) * qty);
+                }
+
+                qtyInc.addEventListener('click', ()=>{ qtyInput.value = Number(qtyInput.value||1)+1; updateTotal(); });
+                qtyDec.addEventListener('click', ()=>{ qtyInput.value = Math.max(1, Number(qtyInput.value||1)-1); updateTotal(); });
+                qtyInput.addEventListener('input', updateTotal);
+
+                // clicking outside modal closes it
+                overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+                cancelBtn.addEventListener('click', closeModal);
+                document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+                addToCartBtn.addEventListener('click', function(){
+                    const qty = Math.max(1, Number(qtyInput.value)||1);
+                    const cartRaw = localStorage.getItem('picksy_cart');
+                    const cart = cartRaw ? JSON.parse(cartRaw) : [];
+                    const existing = cart.find(i=>i.id === activeProduct.id);
+                    if(existing){ existing.qty += qty; } else { cart.push({ id: activeProduct.id, name: activeProduct.name, price: activeProduct.price, img: activeProduct.img, qty: qty }); }
+                    localStorage.setItem('picksy_cart', JSON.stringify(cart));
+                    alert(qty + ' × ' + activeProduct.name + ' added to cart');
+                    updateCartBadge();
+                    closeModal();
+                });
+
+                // Cart UI functions
+                const cartFloat = document.getElementById('cartFloat');
+                const cartBadge = document.getElementById('cartBadge');
+                const cartOverlay = document.getElementById('cartOverlay');
+                const cartList = document.getElementById('cartList');
+                const cartTotalAmount = document.getElementById('cartTotalAmount');
+                const cartCloseBtn = document.getElementById('cartCloseBtn');
+                const finalPurchaseBtn = document.getElementById('finalPurchaseBtn');
+
+                function getCart(){
+                    const raw = localStorage.getItem('picksy_cart');
+                    return raw ? JSON.parse(raw) : [];
+                }
+                function saveCart(c){ localStorage.setItem('picksy_cart', JSON.stringify(c)); }
+
+                function updateCartBadge(){
+                    const cart = getCart();
+                    const totalQty = cart.reduce((s,i)=>s + (i.qty||0), 0);
+                    const cartSummary = document.getElementById('cartSummary');
+                    const summaryQty = document.getElementById('summaryQty');
+                    const summaryTotal = document.getElementById('summaryTotal');
+                    
+                    cartBadge.textContent = totalQty;
+                    cartBadge.style.display = totalQty>0? 'inline-block':'none';
+                    
+                    // Update fixed summary
+                    if(totalQty > 0){
+                        summaryQty.textContent = totalQty;
+                        let total = 0;
+                        cart.forEach(i => total += i.price * i.qty);
+                        summaryTotal.textContent = formatPrice(total);
+                        cartSummary.style.display = 'block';
+                    } else {
+                        cartSummary.style.display = 'none';
+                    }
+                }
+
+                function renderCart(){
+                    const cart = getCart();
+                    cartList.innerHTML = '';
+                    let total = 0;
+                    if(cart.length === 0){ cartList.innerHTML = '<p style="color:#666">Your cart is empty.</p>'; }
+                    cart.forEach(item=>{
+                        total += item.price * item.qty;
+                        const row = document.createElement('div');
+                        row.className = 'cart-item';
+                        row.innerHTML = `<img src="${item.img}" alt="${item.name}"><div class="meta"><div class="name">${item.name}</div><div class="price">${formatPrice(item.price)}</div></div><div class="controls"><button class="ctrl-dec">−</button><div style="min-width:28px;text-align:center">${item.qty}</div><button class="ctrl-inc">+</button><button class="ctrl-remove" style="margin-left:8px;background:#fff;border:1px solid #eee;padding:6px;border-radius:6px;cursor:pointer">Remove</button></div>`;
+                        // attach handlers
+                        const dec = row.querySelector('.ctrl-dec');
+                        const inc = row.querySelector('.ctrl-inc');
+                        const remove = row.querySelector('.ctrl-remove');
+                        dec.addEventListener('click', ()=>{
+                            const cart = getCart();
+                            const it = cart.find(i=>i.id===item.id); if(!it) return;
+                            it.qty = Math.max(1, it.qty-1); saveCart(cart); renderCart(); updateCartBadge();
+                        });
+                        inc.addEventListener('click', ()=>{
+                            const cart = getCart();
+                            const it = cart.find(i=>i.id===item.id); if(!it) return;
+                            it.qty = it.qty+1; saveCart(cart); renderCart(); updateCartBadge();
+                        });
+                        remove.addEventListener('click', ()=>{
+                            let cart = getCart(); cart = cart.filter(i=>i.id!==item.id); saveCart(cart); renderCart(); updateCartBadge();
+                        });
+                        cartList.appendChild(row);
+                    });
+                    cartTotalAmount.textContent = formatPrice(total);
+                }
+
+                function openCart(){ renderCart(); cartOverlay.style.display = 'flex'; }
+                function closeCart(){ cartOverlay.style.display = 'none'; }
+
+                cartFloat.addEventListener('click', function(){ openCart(); });
+                cartCloseBtn.addEventListener('click', closeCart);
+                cartOverlay.addEventListener('click', function(e){ if(e.target === cartOverlay) closeCart(); });
+                document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeCart(); });
+
+                finalPurchaseBtn.addEventListener('click', function(){
+                    const cart = getCart(); if(cart.length === 0){ alert('Your cart is empty.'); return; }
+                    const confirmOk = confirm('Proceed to final purchase?');
+                    if(!confirmOk) return;
+                    // simulate purchase
+                    localStorage.removeItem('picksy_cart');
+                    updateCartBadge();
+                    closeCart();
+                    // Show styled success modal
+                    const successOverlay = document.getElementById('successOverlay');
+                    const successOkBtn = document.getElementById('successOkBtn');
+                    successOverlay.style.display = 'flex';
+                    successOkBtn.addEventListener('click', ()=>{ successOverlay.style.display = 'none'; }, { once: true });
+                });
+
+                renderGrid();
+                updateCartBadge();
+                // Update global cart when add-to-cart is clicked
+                const origAddToCartBtn = addToCartBtn;
+                origAddToCartBtn.addEventListener('click', function(){
+                    if(window.updateCartGlobal) window.updateCartGlobal();
+                });
+            })();
+        </script>
+
+        <script src="cart.js" defer></script>
+        <script src="auth.js" defer></script>
+</body>
+</html>
